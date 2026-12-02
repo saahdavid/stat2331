@@ -21,7 +21,7 @@
     ["Letter grade in STAT 2331 (A, B, C, D, F)", 1], ["Satisfaction rating from very unsatisfied to very satisfied", 1],
     ["Class year (first-year, sophomore, junior, senior)", 1], ["T-shirt size (S, M, L, XL)", 1], ["Pain level reported as none, mild, moderate, or severe", 1],
     ["Number of text messages a student sent yesterday", 2], ["Number of siblings a student has", 2], ["Number of cars in a household", 2],
-    ["Number of unprovoked shark attacks in a state since 1900", 2], ["Number of courses a student is taking this term", 2],
+    ["Population of a Texas county in the 2020 Census", 2], ["Number of courses a student is taking this term", 2],
     ["Height of a student in inches", 3], ["Time to finish an exam, in minutes", 3], ["Birth weight of a newborn in grams", 3],
     ["Daily rainfall in Dallas, in inches", 3], ["Distance from home to campus in miles", 3], ["A driver's blood alcohol content", 3]
   ];
