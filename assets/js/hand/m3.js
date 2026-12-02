@@ -25,7 +25,7 @@
     ["A health agency enrolls 5,000 adults and follows them for 20 years, recording diet and whether they develop heart disease.", 2, "Subjects are followed into the future and nothing is assigned, so it is prospective."],
     ["Volunteers with high blood pressure are randomly given a new drug or the most popular existing drug, without knowing which, and blood pressure is measured after 8 weeks.", 3, "The researchers assigned the drugs, so this is an experiment."],
     ["A pollster calls 1,200 randomly selected adults this week and asks whom they plan to vote for.", 1, "Nothing is assigned and the data describe the present moment, so it is cross-sectional."],
-    ["Patients with and without brain cancer are asked how much they used cell phones over the past decade.", 0, "Subjects report on their past behavior and nothing is assigned, so it is retrospective."],
+    ["Adults with and without a hip fracture are asked how much milk they drank as teenagers.", 0, "Subjects report on their past behavior and nothing is assigned, so it is retrospective."],
     ["A company randomly shows half of its website visitors a new checkout page and the other half the old one, then compares purchase rates.", 3, "The company assigned which page each visitor saw, so this is an experiment."],
     ["A university tracks a cohort of first-year students through graduation, recording their study habits and final GPAs.", 2, "Students are followed forward in time with no treatment assigned, so it is prospective."]
   ];
@@ -68,7 +68,7 @@
     ["Twins are recruited; in each pair, a coin flip decides which twin gets the new reading program.", 2, "Similar subjects were paired and the treatment randomized within each pair: matched pairs."],
     ["Each patient takes drug A for a month and drug B for a month, in random order, with a two-week washout in between.", 3, "Every subject receives both treatments in random order: crossover."],
     ["Runners test two shoe brands: each runner wears brand A on one foot and brand B on the other, with the foot chosen at random.", 3, "Each subject gets both treatments (one on each foot): crossover."],
-    ["Fields in 10 locations each get all six fertilizer-pesticide combinations, randomly assigned to plots within each field.", 1, "Treatments were randomized within each field (block): a block design."],
+    ["Fields in 10 locations each get all six irrigation-fertilizer combinations, randomly assigned to plots within each field.", 1, "Treatments were randomized within each field (block): a block design."],
     ["Patients are paired by age and blood pressure; one in each pair is randomly given the new drug and the other a placebo.", 2, "Pairs of similar subjects with randomization inside each pair: matched pairs."],
     ["200 volunteers are randomly assigned to one of four diet plans, 50 per plan.", 0, "All volunteers were randomly assigned with no blocking: completely randomized."]
   ];
@@ -90,7 +90,7 @@
   const FACTORS = [
     ["temperature", ["65°F", "75°F", "85°F"]], ["fertilizer type", ["A", "B"]], ["watering schedule", ["daily", "every other day", "weekly"]],
     ["dose", ["0 mg", "50 mg", "100 mg", "150 mg"]], ["study method", ["flashcards", "practice tests"]], ["music", ["none", "classical", "pop"]],
-    ["light", ["full sun", "partial shade"]], ["pesticide schedule", ["1", "2", "3"]]
+    ["light", ["full sun", "partial shade"]], ["irrigation level", ["low", "medium", "high"]]
   ];
   function treatments() {
     const k = R.coin(0.7) ? 2 : 3;
