@@ -33,7 +33,7 @@
   // ---- two-way table ----
   const TABLES = [
     { ex: "Class year", rows: ["First year", "Senior"], resp: ["Has a job", "No job"], what: "have a job" },
-    { ex: "Food type", rows: ["Conventional", "Organic"], resp: ["Pesticide found", "None found"], what: "have pesticide residue" },
+    { ex: "Commute", rows: ["Drives alone", "Takes DART"], resp: ["On time", "Late"], what: "arrive on time" },
     { ex: "Treatment", rows: ["New drug", "Placebo"], resp: ["Improved", "Did not improve"], what: "improved" },
     { ex: "Living situation", rows: ["On campus", "Off campus"], resp: ["Eats breakfast", "Skips breakfast"], what: "eat breakfast" },
     { ex: "Seat location", rows: ["Front half", "Back half"], resp: ["Passed", "Failed"], what: "passed" }
