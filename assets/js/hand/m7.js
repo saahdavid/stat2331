@@ -8,7 +8,7 @@
   const pc = C => Math.round(C * 100) + "%";
 
   const PCTX = [
-    ["volunteers who notice more energy after drinking Verve", "volunteers", "notice more energy after drinking Verve"],
+    ["SMU students who have ridden DART this semester", "students", "have ridden DART this semester"],
     ["adults who say they get enough sleep", "adults", "say they get enough sleep"],
     ["SMU students who use the campus gym weekly", "students", "use the campus gym weekly"],
     ["customers who would recommend the store", "customers", "would recommend the store"],
