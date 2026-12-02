@@ -6,7 +6,7 @@
   const f4 = x => S.fmt(x, 4);
 
   const NCTX = [
-    { what: "adult dragonfly wingspans", unit: "inches", mu: [3.5, 4.5, 0.25], sd: [0.2, 0.4, 0.05] },
+    { what: "weights of filled chip bags", unit: "ounces", mu: [15.5, 16.5, 0.25], sd: [0.2, 0.4, 0.05] },
     { what: "SAT math scores", unit: "points", mu: [500, 560, 10], sd: [90, 120, 5] },
     { what: "adult female heights", unit: "inches", mu: [63, 66, 0.5], sd: [2.5, 3.5, 0.5] },
     { what: "pregnancy lengths", unit: "days", mu: [264, 270, 1], sd: [14, 18, 1] },

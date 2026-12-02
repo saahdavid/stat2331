@@ -10,7 +10,7 @@
     ["Hours studied for an exam", "Exam score"], ["Dose of a pain reliever (mg)", "Time to relief (minutes)"],
     ["Amount of fertilizer applied", "Corn yield per acre"], ["Whether a person smokes", "Whether the person survives 20 years"],
     ["Daily gasoline used by cars in a city", "Air pollution level (ppm)"], ["Type of diet plan (A, B, or C)", "Weight lost in 6 weeks"],
-    ["Car weight (pounds)", "Gas mileage (MPG)"], ["Gestational age at birth (weeks)", "Birth weight (grams)"],
+    ["Car weight (pounds)", "Gas mileage (MPG)"], ["Daily high temperature (°F)", "Household electricity use (kWh)"],
     ["Number of hours of sleep", "Reaction time on a driving test"], ["Price of a product", "Number of units sold"],
     ["Outside temperature", "Ice cream sales"], ["Years of education", "Annual income"]
   ];
@@ -98,7 +98,7 @@
   const LINES = [
     { x: "car weight (pounds)", y: "MPG", b0: [40, 50], b1: [-0.008, -0.004], xr: [2400, 5600], yd: 1 },
     { x: "hours studied", y: "exam score", b0: [45, 60], b1: [3, 6], xr: [1, 10], yd: 1 },
-    { x: "gestational age (weeks)", y: "birth weight (grams)", b0: [-1000, -850], b1: [60, 80], xr: [23, 35], yd: 0 },
+    { x: "daily high temperature (°F)", y: "electricity use (kWh)", b0: [5, 15], b1: [0.3, 0.6], xr: [60, 105], yd: 1 },
     { x: "square footage (hundreds)", y: "home price ($ thousands)", b0: [20, 80], b1: [8, 15], xr: [10, 40], yd: 0 }
   ];
   function predict() {

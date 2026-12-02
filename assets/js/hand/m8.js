@@ -13,7 +13,7 @@
     ["Management claims mean weekly pay is <strong>at least</strong> $500; workers suspect it is lower.", "\\mu", 500, "lt"],
     ["A researcher believes the proportion of adults who exercise daily has <strong>changed</strong> from 0.30.", "p", 0.3, "ne"],
     ["An advocacy group claims that pro-choice adults are <strong>in the minority</strong>.", "p", 0.5, "lt"],
-    ["A biologist suspects mean oxygen in a river is <strong>below</strong> the 5.0 ppm fish need.", "\\mu", 5, "lt"],
+    ["A customer suspects the mean amount in a coffee shop’s large drinks is <strong>below</strong> the 16 oz advertised.", "\\mu", 16, "lt"],
     ["A teacher claims her students score <strong>higher than</strong> the state average of 72.", "\\mu", 72, "gt"],
     ["A pollster wants to know whether support for a measure <strong>differs from</strong> 50%.", "p", 0.5, "ne"],
     ["A coin is suspected of landing heads <strong>more than</strong> half the time.", "p", 0.5, "gt"],
@@ -69,7 +69,7 @@
 
   // ---- one-proportion z test ----
   const ZCTX = [
-    { what: "blindfolded practitioners identify the correct hand", p0: 0.5 }, { what: "people choose the number 7 from 1 to 10", p0: 0.1 },
+    { what: "tasters pick bottled water over tap", p0: 0.5 }, { what: "people choose the number 7 from 1 to 10", p0: 0.1 },
     { what: "adults support the new transit plan", p0: 0.5 }, { what: "orders arrive late", p0: 0.05 }, { what: "students own a car", p0: 0.4 },
     { what: "customers redeem the coupon", p0: 0.25 }
   ];
@@ -111,8 +111,8 @@
   }
 
   // ---- one-sample t test with a critical value from the t-table ----
-  const TCTX = [["mean oxygen level in a river", "ppm", 5, [0.1, 0.4], 2], ["mean percent of calories from fat", "%", 30, [5, 9], 2], ["mean weekly pay for entry-level workers", "dollars", 500, [10, 40], 1],
-    ["mean fill amount of soda bottles", "mL", 500, [3, 8], 1], ["mean sweetness loss for a diet cola", "points", 0, [0.6, 1.4], 2], ["mean commute time", "minutes", 25, [5, 12], 1]];
+  const TCTX = [["mean amount in large coffee drinks", "oz", 16, [0.1, 0.4], 2], ["mean weekly study hours", "hours", 13, [5, 9], 2], ["mean weekly pay for delivery drivers", "dollars", 600, [10, 40], 1],
+    ["mean fill amount of soda bottles", "mL", 500, [3, 8], 1], ["mean quiz-score gain after a review session", "points", 0, [0.6, 1.4], 2], ["mean commute time", "minutes", 25, [5, 12], 1]];
   function tTest() {
     const [what, unit, mu0, sr, dec] = R.pick(TCTX), dir = R.pick(["gt", "lt", "ne"]), alpha = R.pick([0.01, 0.05, 0.1]);
     const df = R.pick([5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 17, 19, 20, 24, 25, 29, 30, 34, 45, 64, 99, 164]), nn = df + 1;
@@ -278,7 +278,7 @@
 
   // ---- practical significance ----
   const PRAC = [
-    ["With 2,000 volunteers, a $1.50 headache pill brought relief 6.6 seconds faster on average than a $0.10 pill (the test statistic fell in the rejection region at α = 0.05).", 1, "Statistically significant, but 6.6 seconds isn't worth $1.40 more per pill."],
+    ["Over 2,000 randomized trips, a $1.50-per-trip navigation app arrived 6.6 seconds sooner on average than a free app (the test statistic fell in the rejection region at α = 0.05).", 1, "Statistically significant, but 6.6 seconds isn't worth $1.50 per trip."],
     ["With 50,000 students, a tutoring program raised mean exam scores by 0.2 points out of 100 (the test statistic fell far into the rejection region).", 1, "A tiny difference becomes 'significant' with a huge sample; 0.2 points doesn't matter in practice."],
     ["In 400 patients, a new drug lowered systolic blood pressure by 15 mm Hg more than placebo (the test statistic fell far into the rejection region).", 0, "The effect is both statistically significant and large enough to matter medically."],
     ["With 60 trial runs, a new route cut a delivery truck's mean time by 25 minutes per day (the test statistic fell in the rejection region at α = 0.05).", 0, "Significant, and 25 minutes a day is a meaningful savings."],

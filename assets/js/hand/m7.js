@@ -14,8 +14,8 @@
     ["customers who would recommend the store", "customers", "would recommend the store"],
     ["registered voters who support a new stadium", "registered voters", "support a new stadium"],
     ["drivers who admit to texting while driving", "drivers", "admit to texting while driving"]];
-  const MCTX = [["facial ratio of 'beautiful' people", "", [1.45, 1.6], [0.08, 0.14], 3], ["percent of calories from fat in nurses' diets", "%", [30, 38], [5, 9], 2],
-    ["oxygen level in river water", "ppm", [4.6, 5.2], [0.12, 0.3], 3], ["weekly hours students spend on homework", "hours", [10, 20], [3, 7], 2], ["commute time for Dallas workers", "minutes", [22, 35], [6, 14], 1]];
+  const MCTX = [["amount in large coffee drinks", "oz", [15.6, 16.2], [0.12, 0.3], 3], ["weekly study hours of SMU students", "hours", [12, 18], [5, 9], 2],
+    ["chlorine level in Dallas tap water", "ppm", [2.4, 3.2], [0.12, 0.3], 3], ["weekly hours students spend on homework", "hours", [10, 20], [3, 7], 2], ["commute time for Dallas workers", "minutes", [22, 35], [6, 14], 1]];
 
   // ---- CI for a proportion ----
   function ciP() {
