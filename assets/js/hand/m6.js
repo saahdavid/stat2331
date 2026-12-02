@@ -5,11 +5,11 @@
   const S = HandStats, R = HandKit.R, T = String.raw, n = HandKit.tx;
   const f4 = x => S.fmt(x, 4);
 
-  const PCTX = ["Bostonians who prefer the pizzeria's pizza", "saguaro cacti with nesting owls", "college-age Americans who vape", "adults who believe in evolution", "voters who support a bond measure", "SMU students who live on campus"];
+  const PCTX = ["Texans who speak a language other than English at home", "North Texas commuters who drive alone", "college-age Americans who vape", "adults who believe in evolution", "voters who support a bond measure", "SMU students who live on campus"];
   const MCTX = [
     { what: "weights of STAT 2331 students", unit: "pounds", mu: [145, 165, 0.1], sd: [30, 45, 0.1] },
-    { what: "IQ scores of children with FAS", unit: "points", mu: [68, 72, 1], sd: [10, 14, 1] },
-    { what: "adult dragonfly wingspans", unit: "inches", mu: [3.8, 4.2, 0.1], sd: [0.2, 0.3, 0.05] },
+    { what: "SAT total scores", unit: "points", mu: [1000, 1060, 1], sd: [220, 250, 1] },
+    { what: "weights of filled chip bags", unit: "ounces", mu: [16.1, 16.3, 0.1], sd: [0.1, 0.2, 0.05] },
     { what: "daily screen time for teenagers", unit: "minutes", mu: [400, 480, 5], sd: [80, 140, 5] },
     { what: "fill amounts of soda bottles", unit: "mL", mu: [500, 510, 1], sd: [4, 10, 1] }
   ];
