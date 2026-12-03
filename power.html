@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="STAT 2331 with Dr. David Saah: step-by-step statistics notes, fresh practice, and animated labs."><meta name="theme-color" content="#cc0035"><title>Power calculator · STAT 2331</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/css/style.css?v=8cb30ebe42"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script><script defer src="assets/js/stats.js?v=dcd0b07590"></script><script defer src="assets/js/mathify.js?v=429229398e"></script><script defer src="assets/js/questions/shared.js?v=4290f25c0a"></script><script defer src="assets/js/app.js?v=9fdd38c1fa"></script><script defer src="assets/js/notebook.js?v=608227be11"></script><script defer src="assets/js/feedback.js?v=d4155b53dc"></script><script defer src="assets/js/power.js?v=a33d5298c7"></script><script defer src="assets/js/search.js?v=7ab2fd4859"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="topbar"><button class="menu-toggle" id="menu-toggle" aria-controls="sidebar" aria-expanded="true" title="Show or hide the module list"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Modules</span></button><a class="brand" href="index.html"><span class="brand-mark">s</span><span><strong>STAT 2331</strong><small>INTRODUCTION TO STATISTICAL METHODS</small></span></a><nav class="topnav" aria-label="Main"><a href="index.html" >Your course</a><a href="practice.html" >Practice</a><a href="exams.html" >Exams</a><a href="choose.html" >Methods</a><a href="labs.html" aria-current="page">Animated labs</a><a href="tables.html" >Tables & formulas</a><a href="notebook.html" >My notebook</a></nav><a class="search-link" href="search.html" aria-label="Search the course" title="Search (press /)"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search</span></a><button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark theme">◐ Dark</button></header>
+<div class="layout"><aside class="sidebar" id="sidebar"><p class="eyebrow">The course notebook</p><nav aria-label="Course modules"><a class="module-link "  href="module-1.html"><span class="number">01</span><span>Data Distributions</span></a><a class="module-link "  href="module-2.html"><span class="number">02</span><span>Data Relationships</span></a><a class="module-link "  href="module-3.html"><span class="number">03</span><span>Producing Data</span></a><a class="module-link "  href="module-4.html"><span class="number">04</span><span>Probability Basics</span></a><a class="module-link "  href="module-5.html"><span class="number">05</span><span>Normal & Binomial Distributions</span></a><a class="module-link "  href="module-6.html"><span class="number">06</span><span>Sampling Distributions</span></a><a class="module-link "  href="module-7.html"><span class="number">07</span><span>Confidence Intervals</span></a><a class="module-link "  href="module-8.html"><span class="number">08</span><span>Hypothesis Testing<br>+ Uses & Abuses</span></a></nav><div class="side-footer"><strong>Dr. David Saah</strong><br>Statistics & Data Science<br>Southern Methodist University<br><br>Understand it. Work it by hand.<br>Then check your answer.</div></aside><main id="main" ><div class="page-intro"><div class="eyebrow">Module 8 · Interactive tool</div><h1>Power calculator</h1><p>Power is the chance a test rejects H₀ when a specific alternative is really true. Set up a test for a mean or a proportion, choose an alternative, and watch α, power, and β change together.</p></div>
+<section class="pw" id="power-app" aria-label="Power calculator">
+  <div class="pw-mode" role="group" aria-label="What are you testing?">
+    <span class="small muted">Testing a</span>
+    <button type="button" data-mode="mean" aria-pressed="true">Mean <span class="math">\mu</span></button>
+    <button type="button" data-mode="prop" aria-pressed="false">Proportion <span class="math">p</span></button>
+  </div>
+  <div class="pw-grid">
+    <form class="pw-controls" id="pw-form" autocomplete="off" novalidate>
+      <div class="pw-row"><label for="pw-null"><span class="pw-sym" data-sym="h0"></span></label><input id="pw-null" inputmode="decimal" required></div>
+      <fieldset class="pw-dir"><legend><span class="pw-sym" data-sym="ha"></span></legend>
+        <label><input type="radio" name="pw-dir" value="gt" checked> <span class="pw-sym" data-sym="gt"></span></label>
+        <label><input type="radio" name="pw-dir" value="lt"> <span class="pw-sym" data-sym="lt"></span></label>
+        <label><input type="radio" name="pw-dir" value="ne"> <span class="pw-sym" data-sym="ne"></span></label>
+      </fieldset>
+      <div class="pw-row" data-only="mean"><label for="pw-sigma"><span class="math">\sigma</span> =</label><input id="pw-sigma" inputmode="decimal"></div>
+      <div class="pw-row"><label for="pw-n"><span class="math">n</span> =</label><input id="pw-n" inputmode="numeric"></div>
+      <div class="pw-row pw-alpha"><label for="pw-alpha"><span class="math">\alpha</span> =</label><output id="pw-alpha-out" for="pw-alpha">0.05</output><input type="range" id="pw-alpha" min="0.01" max="0.20" step="0.01" value="0.05" aria-describedby="pw-alpha-out"></div>
+      <div class="pw-row"><label for="pw-alt"><span class="pw-sym" data-sym="alt"></span></label><input id="pw-alt" inputmode="decimal"></div>
+      <p class="pw-error" id="pw-error" role="alert" hidden></p>
+      <div class="pw-buttons"><button type="button" id="pw-reset">Reset</button><button type="button" id="pw-copy" title="Copy a link to this exact setup">Copy link to this setup</button></div>
+      <p class="small muted pw-copied" id="pw-copied" role="status" aria-live="polite"></p>
+    </form>
+    <div class="pw-figure">
+      <div class="pw-result no-mathify" aria-live="polite"><div><span class="pw-big" id="pw-power">Power = 0.812</span></div><div class="pw-side"><span id="pw-beta"></span><span id="pw-alpha-label"></span></div></div>
+      <div class="pw-svg" id="pw-svg"></div>
+      <div class="pw-legend no-mathify" aria-hidden="true"><span><i class="sw sw-alpha"></i>α: reject H₀ when it is true (Type I error)</span><span><i class="sw sw-power"></i>Power: reject H₀ when the alternative is true</span><span><i class="sw sw-beta"></i>β: fail to reject when the alternative is true (Type II error)</span></div>
+      <p class="pw-note no-mathify" id="pw-note" hidden></p>
+    </div>
+  </div>
+  <div class="pw-lower">
+    <article class="pw-hand"><h2 id="by-hand">The calculation by hand</h2><ol class="pw-steps no-mathify" id="pw-steps"></ol><p class="small muted no-mathify" id="pw-table-note"></p></article>
+    <article class="pw-raise"><h2 id="raise-power">What raises power?</h2><p class="small muted">Each button changes one thing. Watch the bottom curve and the red area.</p>
+      <div class="pw-raise-buttons"><button type="button" data-raise="n">Double <span class="math">n</span></button><button type="button" data-raise="alpha">Raise <span class="math">\alpha</span> to 0.10</button><button type="button" data-raise="effect">Move the alternative farther</button><button type="button" data-raise="sigma" data-only="mean">Halve <span class="math">\sigma</span></button></div>
+      <p class="pw-raise-msg no-mathify" id="pw-raise-msg" role="status" aria-live="polite"></p>
+      <ul class="pw-facts"><li>A larger sample makes both curves narrower, so they overlap less.</li><li>A larger α moves the cutoff toward the alternative, at the price of more Type I errors.</li><li>An alternative farther from H₀ is easier to detect.</li><li>For a mean, less variability (smaller σ) narrows both curves.</li><li>A one-sided test pointed the right way has more power than a two-sided test with the same α.</li></ul>
+    </article>
+  </div>
+  <section class="pw-about"><h2 id="how-it-works">How this calculator works</h2>
+    <ul>
+      <li><strong>Mean:</strong> the calculator uses a known <span class="math">\sigma</span> and the normal (z) distribution, the standard way to introduce power. With an unknown <span class="math">\sigma</span> and a t test, power is slightly lower for small samples.</li>
+      <li><strong>Proportion:</strong> under H₀ the spread of <span class="math">\hat p</span> is <span class="math">\sqrt{p_0(1-p_0)/n}</span>; under the alternative it is <span class="math">\sqrt{p_a(1-p_a)/n}</span>. That is why the two curves can have different widths. The normal model needs <span class="math">np \ge 10</span> and <span class="math">n(1-p) \ge 10</span> for both <span class="math">p_0</span> and <span class="math">p_a</span>.</li>
+      <li>Power is computed exactly; the hand calculation rounds <span class="math">z</span> to two decimals for the table, so it can differ in the third decimal.</li>
+      <li>See Module 8, <a href="module-8.html#errors-power">Errors, α, β, and power</a>, and try the simulation in <a href="labs.html#lab-power">Type I error and power</a>.</li>
+    </ul>
+  </section>
+</section>
+<section class="site-feedback" aria-labelledby="site-feedback-h"><div class="site-feedback-text"><h2 id="site-feedback-h">Help improve this site</h2><p>Found a mistake, something confusing, or a feature you would like? Tell Dr. Saah. Feedback is anonymous unless you leave your email.</p><p class="small muted">The form opens with this filled in: <code class="fb-ref"></code></p></div><a class="button primary fb-link" href="https://forms.gle/xXUwjtoXM23b3AfY7" target="_blank" rel="noopener">Send feedback</a></section></main></div><footer><span>STAT 2331 · Dr. David Saah · SMU · <a href="credits.html">Sources and credits</a></span><span class="save-note">Practice progress stays in your browser. No account needed.</span></footer></body></html>

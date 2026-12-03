@@ -1,0 +1,47 @@
+<div class="page-intro"><div class="eyebrow">Module 8 · Interactive tool</div><h1>Power calculator</h1><p>Power is the chance a test rejects H₀ when a specific alternative is really true. Set up a test for a mean or a proportion, choose an alternative, and watch α, power, and β change together.</p></div>
+<section class="pw" id="power-app" aria-label="Power calculator">
+  <div class="pw-mode" role="group" aria-label="What are you testing?">
+    <span class="small muted">Testing a</span>
+    <button type="button" data-mode="mean" aria-pressed="true">Mean <span class="math">\mu</span></button>
+    <button type="button" data-mode="prop" aria-pressed="false">Proportion <span class="math">p</span></button>
+  </div>
+  <div class="pw-grid">
+    <form class="pw-controls" id="pw-form" autocomplete="off" novalidate>
+      <div class="pw-row"><label for="pw-null"><span class="pw-sym" data-sym="h0"></span></label><input id="pw-null" inputmode="decimal" required></div>
+      <fieldset class="pw-dir"><legend><span class="pw-sym" data-sym="ha"></span></legend>
+        <label><input type="radio" name="pw-dir" value="gt" checked> <span class="pw-sym" data-sym="gt"></span></label>
+        <label><input type="radio" name="pw-dir" value="lt"> <span class="pw-sym" data-sym="lt"></span></label>
+        <label><input type="radio" name="pw-dir" value="ne"> <span class="pw-sym" data-sym="ne"></span></label>
+      </fieldset>
+      <div class="pw-row" data-only="mean"><label for="pw-sigma"><span class="math">\sigma</span> =</label><input id="pw-sigma" inputmode="decimal"></div>
+      <div class="pw-row"><label for="pw-n"><span class="math">n</span> =</label><input id="pw-n" inputmode="numeric"></div>
+      <div class="pw-row pw-alpha"><label for="pw-alpha"><span class="math">\alpha</span> =</label><output id="pw-alpha-out" for="pw-alpha">0.05</output><input type="range" id="pw-alpha" min="0.01" max="0.20" step="0.01" value="0.05" aria-describedby="pw-alpha-out"></div>
+      <div class="pw-row"><label for="pw-alt"><span class="pw-sym" data-sym="alt"></span></label><input id="pw-alt" inputmode="decimal"></div>
+      <p class="pw-error" id="pw-error" role="alert" hidden></p>
+      <div class="pw-buttons"><button type="button" id="pw-reset">Reset</button><button type="button" id="pw-copy" title="Copy a link to this exact setup">Copy link to this setup</button></div>
+      <p class="small muted pw-copied" id="pw-copied" role="status" aria-live="polite"></p>
+    </form>
+    <div class="pw-figure">
+      <div class="pw-result no-mathify" aria-live="polite"><div><span class="pw-big" id="pw-power">Power = 0.812</span></div><div class="pw-side"><span id="pw-beta"></span><span id="pw-alpha-label"></span></div></div>
+      <div class="pw-svg" id="pw-svg"></div>
+      <div class="pw-legend no-mathify" aria-hidden="true"><span><i class="sw sw-alpha"></i>α: reject H₀ when it is true (Type I error)</span><span><i class="sw sw-power"></i>Power: reject H₀ when the alternative is true</span><span><i class="sw sw-beta"></i>β: fail to reject when the alternative is true (Type II error)</span></div>
+      <p class="pw-note no-mathify" id="pw-note" hidden></p>
+    </div>
+  </div>
+  <div class="pw-lower">
+    <article class="pw-hand"><h2 id="by-hand">The calculation by hand</h2><ol class="pw-steps no-mathify" id="pw-steps"></ol><p class="small muted no-mathify" id="pw-table-note"></p></article>
+    <article class="pw-raise"><h2 id="raise-power">What raises power?</h2><p class="small muted">Each button changes one thing. Watch the bottom curve and the red area.</p>
+      <div class="pw-raise-buttons"><button type="button" data-raise="n">Double <span class="math">n</span></button><button type="button" data-raise="alpha">Raise <span class="math">\alpha</span> to 0.10</button><button type="button" data-raise="effect">Move the alternative farther</button><button type="button" data-raise="sigma" data-only="mean">Halve <span class="math">\sigma</span></button></div>
+      <p class="pw-raise-msg no-mathify" id="pw-raise-msg" role="status" aria-live="polite"></p>
+      <ul class="pw-facts"><li>A larger sample makes both curves narrower, so they overlap less.</li><li>A larger α moves the cutoff toward the alternative, at the price of more Type I errors.</li><li>An alternative farther from H₀ is easier to detect.</li><li>For a mean, less variability (smaller σ) narrows both curves.</li><li>A one-sided test pointed the right way has more power than a two-sided test with the same α.</li></ul>
+    </article>
+  </div>
+  <section class="pw-about"><h2 id="how-it-works">How this calculator works</h2>
+    <ul>
+      <li><strong>Mean:</strong> the calculator uses a known <span class="math">\sigma</span> and the normal (z) distribution, the standard way to introduce power. With an unknown <span class="math">\sigma</span> and a t test, power is slightly lower for small samples.</li>
+      <li><strong>Proportion:</strong> under H₀ the spread of <span class="math">\hat p</span> is <span class="math">\sqrt{p_0(1-p_0)/n}</span>; under the alternative it is <span class="math">\sqrt{p_a(1-p_a)/n}</span>. That is why the two curves can have different widths. The normal model needs <span class="math">np \ge 10</span> and <span class="math">n(1-p) \ge 10</span> for both <span class="math">p_0</span> and <span class="math">p_a</span>.</li>
+      <li>Power is computed exactly; the hand calculation rounds <span class="math">z</span> to two decimals for the table, so it can differ in the third decimal.</li>
+      <li>See Module 8, <a href="module-8.html#errors-power">Errors, α, β, and power</a>, and try the simulation in <a href="labs.html#lab-power">Type I error and power</a>.</li>
+    </ul>
+  </section>
+</section>

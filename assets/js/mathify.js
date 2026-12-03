@@ -9,15 +9,15 @@
   'use strict';
   const HAT = '̂', BAR = '̄';
   const SUB = { '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9', 'ₐ': 'a', 'ₓ': 'x' };
-  const SUP = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9' };
+  const SUP = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', 'ᶜ': 'c' };
   const GREEK = { 'μ': '\\mu', 'µ': '\\mu', 'σ': '\\sigma', 'α': '\\alpha', 'β': '\\beta', 'λ': '\\lambda', 'π': '\\pi', 'ρ': '\\rho', 'Φ': '\\Phi', 'φ': '\\phi', 'θ': '\\theta', 'χ': '\\chi', 'Σ': '\\Sigma', 'Δ': '\\Delta', 'ε': '\\varepsilon' };
   const PRE = { 'ŷ': ['y', 'hat'], 'ȳ': ['y', 'bar'], 'x̄': ['x', 'bar'], 'p̂': ['p', 'hat'] };
   const IDENT = { SE: '\\text{SE}', SD: '\\text{SD}', IQR: '\\text{IQR}', df: '\\text{df}', TS: '\\text{TS}', sx: 's_x', sy: 's_y', Sx: 'S_x', np: 'np', Q1: 'Q_1', Q3: 'Q_3', ME: '\\text{ME}' };
   const FUNC = { Binomial: '\\text{Binomial}', Bin: '\\text{Bin}', Var: '\\text{Var}', SD: '\\text{SD}', SE: '\\text{SE}', N: 'N', P: 'P', C: 'C', E: 'E', B: 'B' };
   // single letters that read as variables on their own in prose
   const LONE = new Set(['n', 'p', 'q', 'x', 'y', 's', 'r', 'z', 't', 'k', 'm', 'b', 'X', 'Y', 'Z', 'R', 'T']);
-  const OPS = { '=': '=', '≈': '\\approx', '≠': '\\ne', '<': '<', '>': '>', '≤': '\\le', '≥': '\\ge', '+': '+', '−': '-', '-': '-', '×': '\\times', '·': '\\cdot', '⋅': '\\cdot', '/': '/', '^': '^', '√': '\\sqrt', '(': '(', ')': ')', '[': '[', ']': ']', '|': '|', '∼': '\\sim', '~': '\\sim', '±': '\\pm', '*': '^{*}', "'": "'", ':': ':', ',': ',', '%': '\\%', '!': '!', '…': '\\ldots' };
-  const STRONG_OPS = new Set(['≈', '≠', '≤', '≥', '×', '√', '^', '∼', '±']);
+  const OPS = { '=': '=', '≈': '\\approx', '≠': '\\ne', '<': '<', '>': '>', '≤': '\\le', '≥': '\\ge', '+': '+', '−': '-', '-': '-', '×': '\\times', '·': '\\cdot', '⋅': '\\cdot', '/': '/', '^': '^', '√': '\\sqrt', '(': '(', ')': ')', '[': '[', ']': ']', '|': '|', '∼': '\\sim', '~': '\\sim', '±': '\\pm', '∩': '\\cap', '∪': '\\cup', '*': '^{*}', "'": "'", ':': ':', ',': ',', '%': '\\%', '!': '!', '…': '\\ldots' };
+  const STRONG_OPS = new Set(['≈', '≠', '≤', '≥', '×', '√', '^', '∼', '±', '∩', '∪']);
   const REL = new Set(['=', '≈', '≠', '<', '>', '≤', '≥']);
 
   /* ---------- tokenizer ---------- */
@@ -28,6 +28,7 @@
       const ch = s[i], rest = s.slice(i);
       let m;
       if ((m = /^\s+/.exec(rest))) { out.push({ k: 'sp', v: m[0] }); i += m[0].length; continue; }
+      if ((m = /^\$(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)/.exec(rest)) && /[=≈(\s]/.test(s[i - 1] || ' ')) { out.push({ k: 'num', v: m[0], tex: '\\$' + m[1].replace(/,/g, '{,}') }); i += m[0].length; continue; }
       if ((m = /^(?:\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?|\.\d+)/.exec(rest))) {
         const after = s.slice(i + m[0].length);
         if (/^[A-Za-z]{2,}/.test(after) && !/^(?:sx|sy)\b/.test(after)) { const w = /^[A-Za-z]+/.exec(after)[0]; out.push({ k: 'word', v: m[0] + w }); i += m[0].length + w.length; continue; }
@@ -72,6 +73,8 @@
         if (/^Q[13]$/.test(w + (s[j] || '')) && /[13]/.test(s[j] || '') && !/\d/.test(s[j + 1] || '')) { out.push({ k: 'var', v: w + s[j], tex: IDENT['Q' + s[j]], strong: true }); i = j + 1; continue; }
         if (s[j] === '(' && FUNC[w]) { out.push({ k: 'func', v: w, tex: FUNC[w], strong: w.length > 1 }); i = j; continue; }
         if (IDENT[w]) { out.push({ k: 'ident', v: w, tex: IDENT[w], strong: true, attached: REL.has(s[j]) || REL.has(s[i - 1]) }); i = j; continue; }
+        // a label glued to its value ("CI=.48", "margin=1.96(…)") reads as one equation
+        if (/^[A-Za-z]{2,10}$/.test(w) && /^ ?[=≈] ?[−\-$.\d(√]/.test(s.slice(j)) && !/[A-Za-z0-9]/.test(s[i - 1] || '') && !/^(?:is|was|be|and|or|of|the|to|so|if|then|gives|equals|that)$/i.test(w)) { out.push({ k: 'ident', v: w, tex: `\\text{${w}}`, strong: true }); i = j; continue; }
         out.push({ k: 'word', v: w }); i = j; continue;
       }
       if (ch === '·' && /\s/.test(s[i - 1] || '') && /\s/.test(s[i + 1] || '')) { out.push({ k: 'brk', v: ch }); i++; continue; }
@@ -203,7 +206,7 @@
 
   /* ---------- DOM ---------- */
   const SKIP = '.katex,.math,code,pre,kbd,.screen,.xl,.check,script,style,svg,textarea,input,select,option,button,.exam-yours,.lab-stage,.lab-detail,.eyebrow,.skill-list,.no-mathify,noscript';
-  const QUICK = /[̂̄ŷȳμσαβΦΣ√≤≥≠≈×²³₀₁₂ₐ]|[=<>+−\/^]|\bQ[13]\b|\bp-value|\b[A-Za-z]\b/;
+  const QUICK = /[̂̄ŷȳμσαβΦΣ√≤≥≠≈×²³₀₁₂ₐ∩∪ᶜ]|[=<>+−\/^]|\bQ[13]\b|\bp-value|\b[A-Za-z]\b/;
   function scan(el) {
     if (!el || !root.document) return;
     const w = root.document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement && !n.parentElement.closest(SKIP) && QUICK.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });

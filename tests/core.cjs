@@ -51,3 +51,12 @@ for(let m=1;m<=8;m++){assert.equal(B.mc[m].length,m===8?10:8);assert.equal(B.fr[
   for(const p of q.parts){if(p.type==='pint'){if(![p.lo,p.hi,p.exact].every(Number.isFinite))bad.add(it.id+' pint')}else if(p.type==='choice'){if(!(p.answer>=0&&p.answer<p.options.length))bad.add(it.id+' choice')}else if(!Number.isFinite(p.answer))bad.add(it.id+' num '+p.label);}
   if(!q.written||q.written.keys.length!==2)bad.add(it.id+' written');}}
 assert.deepEqual([...bad],[]);console.log(`PASS: ${n.toLocaleString()} practice-exam items (66 multiple-choice and 16 free-response templates).`);}
+{const P=require('../assets/js/power.js');const near=(a,b,t=5e-4)=>assert.ok(Math.abs(a-b)<t,a+' vs '+b);
+ near(P.compute({mode:'mean',h0:0,dir:'gt',sigma:1,n:10,alpha:.05,alt:.8}).power,0.8119);
+ near(P.compute({mode:'prop',h0:.5,dir:'gt',n:100,alpha:.05,alt:.6}).power,0.6414);
+ near(P.compute({mode:'prop',h0:.5,dir:'gt',n:100,alpha:.01,alt:.6}).tablePower,0.3707,1e-6);
+ near(P.compute({mode:'mean',h0:0,dir:'ne',sigma:1,n:10,alpha:.05,alt:.8}).power,0.7156);
+ near(P.compute({mode:'mean',h0:5,dir:'gt',sigma:2,n:30,alpha:.1,alt:5}).power,0.1,1e-3);
+ assert.equal(P.compute({mode:'mean',h0:0,dir:'lt',sigma:1,n:10,alpha:.05,alt:.8}).wrongSide,'opposite');
+ assert.equal(P.compute({mode:'prop',h0:.1,dir:'gt',n:50,alpha:.05,alt:.2}).cond.length,1);
+ console.log('PASS: power calculator (mean and proportion, one- and two-sided, conditions).');}
