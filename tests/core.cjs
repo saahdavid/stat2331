@@ -51,21 +51,17 @@ for(let m=1;m<=8;m++){assert.equal(B.mc[m].length,m===8?10:8);assert.equal(B.fr[
   for(const p of q.parts){if(p.type==='pint'){if(![p.lo,p.hi,p.exact].every(Number.isFinite))bad.add(it.id+' pint')}else if(p.type==='choice'){if(!(p.answer>=0&&p.answer<p.options.length))bad.add(it.id+' choice')}else if(!Number.isFinite(p.answer))bad.add(it.id+' num '+p.label);}
   if(!q.written||q.written.keys.length!==2)bad.add(it.id+' written');}}
 assert.deepEqual([...bad],[]);console.log(`PASS: ${n.toLocaleString()} practice-exam items (66 multiple-choice and 16 free-response templates).`);}
-{const P=require('../assets/js/power.js');const near=(a,b,t=5e-4)=>assert.ok(Math.abs(a-b)<t,a+' vs '+b);
- near(P.compute({mode:'mean',h0:0,dir:'gt',sigma:1,n:10,alpha:.05,alt:.8}).power,0.8119);
+{require('../assets/js/stats.js');const P=require('../assets/js/power.js');const near=(a,b,t=5e-4)=>assert.ok(Math.abs(a-b)<t,a+' vs '+b);
+ // mean: t test with a planning s; cutoff from t* (3 decimals), power from the central t with df = n − 1 (TI-84 tcdf), checked against scipy
+ const tm=(o)=>Object.assign({mode:'mean',h0:0,dir:'gt',sigma:1,n:10,alpha:.05,alt:.8},o);
+ near(P.compute(tm({})).power,0.7482433777,1e-5);near(P.compute(tm({h0:10,dir:'ne',sigma:2.5,n:12,alt:12})).power,0.7102359579,1e-5);
+ near(P.compute(tm({h0:50,dir:'lt',sigma:4,n:9,alpha:.1,alt:47})).power,0.7907678956,1e-5);near(P.compute(tm({n:40,alpha:.01,alt:.5})).power,0.7670162065,1e-5);
+ near(P.compute(tm({h0:5,sigma:2,n:30,alpha:.1,alt:5})).power,0.1,1e-3);
+ assert.equal(P.compute(tm({})).tc,1.833);
+ near(P.compute(tm({})).exact,0.7545,1e-3);near(P.nctCDF(1.5,10,1.2),0.5981449427,1e-6);
+ assert.equal(P.compute(tm({alt:-1})).wrongSide,'opposite');
+ // proportion: z test; headline power uses unrounded z, table power uses rounded z
  near(P.compute({mode:'prop',h0:.5,dir:'gt',n:100,alpha:.05,alt:.6}).power,0.6414);
  near(P.compute({mode:'prop',h0:.5,dir:'gt',n:100,alpha:.01,alt:.6}).tablePower,0.3707,1e-6);
- near(P.compute({mode:'mean',h0:0,dir:'ne',sigma:1,n:10,alpha:.05,alt:.8}).power,0.7156);
- near(P.compute({mode:'mean',h0:5,dir:'gt',sigma:2,n:30,alpha:.1,alt:5}).power,0.1,1e-3);
- assert.equal(P.compute({mode:'mean',h0:0,dir:'lt',sigma:1,n:10,alpha:.05,alt:.8}).wrongSide,'opposite');
  assert.equal(P.compute({mode:'prop',h0:.1,dir:'gt',n:50,alpha:.05,alt:.2}).cond.length,1);
- // t test (sigma unknown): noncentral t power agrees with scipy.stats.nct to 6 decimals; wrong-side alternatives flagged
- near(P.nctCDF(1.5,10,1.2),0.5981449427,1e-6);
- const tm=(o)=>Object.assign({mode:'tmean',h0:0,dir:'gt',sigma:1,n:15,alpha:.05,alt:.8},o);
- near(P.compute(tm({})).power,0.9029761519,1e-6);near(P.compute(tm({h0:10,dir:'ne',sigma:2.5,n:12,alt:12})).power,0.7136600656,1e-6);
- near(P.compute(tm({h0:50,dir:'lt',sigma:4,n:9,alpha:.1,alt:47})).power,0.8017569462,1e-6);near(P.compute(tm({n:40,alpha:.01,alt:.5})).power,0.7659005864,1e-6);
- assert.ok(P.compute(tm({n:15})).power<P.compute({mode:'mean',h0:0,dir:'gt',sigma:1,n:15,alpha:.05,alt:.8}).power,'t power is below z power');
- assert.equal(P.compute(tm({alt:-1})).wrongSide,'opposite');
- // z modes: the headline power is exact (unrounded z), the table power uses rounded z
- near(P.compute({mode:'mean',h0:95,dir:'ne',sigma:1.2,n:16,alpha:.01,alt:94}).power,0.77558,1e-4);
- console.log('PASS: power calculator (mean z and t, proportion, one- and two-sided, conditions; t power matches scipy).');}
+ console.log('PASS: power calculator (t test for a mean, z test for a proportion; one- and two-sided; conditions; matches scipy).');}
