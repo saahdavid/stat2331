@@ -1,8 +1,9 @@
-<div class="page-intro"><div class="eyebrow">Module 8 · Interactive tool</div><h1>Power calculator</h1><p>Power is the chance a test rejects H₀ when a specific alternative is really true. Set up a test for a mean or a proportion, choose an alternative, and watch α, power, and β change together.</p></div>
+<div class="page-intro"><div class="eyebrow">Module 8 · Interactive tool</div><h1>Power calculator</h1><p>Power is the chance a test rejects H₀ when a specific alternative is really true. Set up a test for a mean or a proportion, choose an alternative, and watch α, power, and β change together. In this course power comes from software; the steps and the <span class="no-mathify">R</span> and Python lines show where the number comes from.</p></div>
 <section class="pw" id="power-app" aria-label="Power calculator">
   <div class="pw-mode" role="group" aria-label="What are you testing?">
     <span class="small muted">Testing a</span>
-    <button type="button" data-mode="mean" aria-pressed="true">Mean <span class="math">\mu</span></button>
+    <button type="button" data-mode="mean" aria-pressed="true">Mean <span class="math">\mu</span>, <span class="math">\sigma</span> known (z)</button>
+    <button type="button" data-mode="tmean" aria-pressed="false">Mean <span class="math">\mu</span>, <span class="math">\sigma</span> unknown (t)</button>
     <button type="button" data-mode="prop" aria-pressed="false">Proportion <span class="math">p</span></button>
   </div>
   <div class="pw-grid">
@@ -13,7 +14,8 @@
         <label><input type="radio" name="pw-dir" value="lt"> <span class="pw-sym" data-sym="lt"></span></label>
         <label><input type="radio" name="pw-dir" value="ne"> <span class="pw-sym" data-sym="ne"></span></label>
       </fieldset>
-      <div class="pw-row" data-only="mean"><label for="pw-sigma"><span class="math">\sigma</span> =</label><input id="pw-sigma" inputmode="decimal"></div>
+      <div class="pw-row" data-only="mean tmean"><label for="pw-sigma"><span class="pw-sym" data-sym="sigma"></span></label><input id="pw-sigma" inputmode="decimal"></div>
+      <p class="small muted" data-only="tmean">Use your best guess of the standard deviation, from a pilot study or past data.</p>
       <div class="pw-row"><label for="pw-n"><span class="math">n</span> =</label><input id="pw-n" inputmode="numeric"></div>
       <div class="pw-row pw-alpha"><label for="pw-alpha"><span class="math">\alpha</span> =</label><output id="pw-alpha-out" for="pw-alpha">0.05</output><input type="range" id="pw-alpha" min="0.01" max="0.20" step="0.01" value="0.05" aria-describedby="pw-alpha-out"></div>
       <div class="pw-row"><label for="pw-alt"><span class="pw-sym" data-sym="alt"></span></label><input id="pw-alt" inputmode="decimal"></div>
@@ -29,7 +31,7 @@
     </div>
   </div>
   <div class="pw-lower">
-    <article class="pw-hand"><h2 id="by-hand">The calculation by hand</h2><ol class="pw-steps no-mathify" id="pw-steps"></ol><p class="small muted no-mathify" id="pw-table-note"></p></article>
+    <article class="pw-hand"><h2 id="by-hand">The calculation, step by step</h2><ol class="pw-steps no-mathify" id="pw-steps"></ol><p class="small muted no-mathify" id="pw-table-note"></p><h3 class="pw-h3" id="software-check">Check it in software</h3><div class="checks no-mathify" id="pw-checks"></div><p class="small muted no-mathify" id="pw-check-note"></p></article>
     <article class="pw-raise"><h2 id="raise-power">What raises power?</h2><p class="small muted">Each button changes one thing. Watch the bottom curve and the red area.</p>
       <div class="pw-raise-buttons"><button type="button" data-raise="n">Double <span class="math">n</span></button><button type="button" data-raise="alpha">Raise <span class="math">\alpha</span> to 0.10</button><button type="button" data-raise="effect">Move the alternative farther</button><button type="button" data-raise="sigma" data-only="mean">Halve <span class="math">\sigma</span></button></div>
       <p class="pw-raise-msg no-mathify" id="pw-raise-msg" role="status" aria-live="polite"></p>
@@ -38,9 +40,10 @@
   </div>
   <section class="pw-about"><h2 id="how-it-works">How this calculator works</h2>
     <ul>
-      <li><strong>Mean:</strong> the calculator uses a known <span class="math">\sigma</span> and the normal (z) distribution, the standard way to introduce power. With an unknown <span class="math">\sigma</span> and a t test, power is slightly lower for small samples.</li>
+      <li><strong>Mean, <span class="math">\sigma</span> known (z):</strong> the standard way to introduce power.</li>
+      <li><strong>Mean, <span class="math">\sigma</span> unknown (t):</strong> the test you would actually run. Under the alternative the t statistic follows a noncentral t distribution with <span class="math">\nu = n - 1</span> and noncentrality <span class="math">\delta = (\mu_a - \mu_0)/(s/\sqrt{n})</span>, so a t table cannot give the power. You supply a planning value for <span class="math">s</span>. Power is lower than the z answer for the same <span class="math">n</span>, most noticeably for small samples.</li>
       <li><strong>Proportion:</strong> under H₀ the spread of <span class="math">\hat p</span> is <span class="math">\sqrt{p_0(1-p_0)/n}</span>; under the alternative it is <span class="math">\sqrt{p_a(1-p_a)/n}</span>. That is why the two curves can have different widths. The normal model needs <span class="math">np \ge 10</span> and <span class="math">n(1-p) \ge 10</span> for both <span class="math">p_0</span> and <span class="math">p_a</span>.</li>
-      <li>Power is computed exactly; the hand calculation rounds <span class="math">z</span> to two decimals for the table, so it can differ in the third decimal.</li>
+      <li>The figure and the headline power are exact. The z-test steps round <span class="math">z</span> to two decimals for the table, so they can differ from software in the third or fourth decimal.</li>
       <li>See Module 8, <a href="module-8.html#errors-power">Errors, α, β, and power</a>, and try the simulation in <a href="labs.html#lab-power">Type I error and power</a>.</li>
     </ul>
   </section>

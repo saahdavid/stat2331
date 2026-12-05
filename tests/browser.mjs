@@ -213,6 +213,19 @@ try{
   }
  }
  assert.deepEqual(errors,[],'No browser console or JavaScript errors');
+
+ // Power calculator: t mode, software lines, nav tab, phone width.
+ {await page.goto(`${base}/power.html?mode=tmean&h0=0&dir=gt&sigma=1&n=15&alpha=0.05&alt=0.8`,{waitUntil:'networkidle'});await page.waitForFunction(()=>window.katex!==undefined&&document.querySelectorAll('#pw-steps li .katex').length>0);
+  assert.equal(await page.locator('.topnav a[href="power.html"]').count(),1,'Power calculator is a top-nav tab');
+  assert.match(await page.locator('#pw-power').innerText(),/Power = 0\.903/);
+  assert.match(await page.locator('#pw-checks').innerText(),/power\.t\.test\(n = 15, delta = 0\.8/);assert.match(await page.locator('#pw-checks').innerText(),/TTestPower/);
+  assert.equal(await page.locator('#pw-target').count(),0,'no sample-size input in STAT 2331');
+  await page.fill('#pw-n','20');await page.waitForTimeout(150);assert.match(await page.locator('#pw-power').innerText(),/Power = 0\.9[5-9]/);
+  await page.click('[data-mode="prop"]');assert.equal(await page.locator('#pw-sigma').isVisible(),false);assert.match(await page.locator('#pw-checks').innerText(),/pnorm\(/);
+  await page.setViewportSize({width:375,height:800});await page.goto(`${base}/power.html?mode=tmean&h0=10&dir=ne&sigma=2.5&n=12&alpha=0.05&alt=12`,{waitUntil:'networkidle'});await page.waitForFunction(()=>document.querySelectorAll('#pw-steps li .katex').length>0);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),true,'power page fits a phone');
+  await page.setViewportSize({width:1280,height:900});
+  console.log('PASS: power calculator t mode, software lines, nav tab, phone width.');}
  console.log('PASS: desktop and mobile; light and dark; rendered math; no JavaScript or console errors.');
  await writeFile('test-results/browser-summary.json',JSON.stringify({pages:19,skills:65,questions:count,labs:11,themes:2,widths:[1440,390],errors},null,2));
 }finally{await browser.close();}
