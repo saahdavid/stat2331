@@ -177,7 +177,8 @@
   const XL = [['hours studied', 'exam score', 'Hours', 'hour', 'points', [48, 62], [2.1, 4.9]], ['years of experience', 'salary (thousand dollars)', 'Experience', 'year', 'thousand dollars', [40, 55], [1.5, 3.5]], ['daily high temperature (°F)', 'cold drinks sold', 'Temperature', 'degree', 'drinks', [20, 60], [1.2, 3.8]]];
 
   B.MC(2, 'm2-b1', () => {
-    const [xn, yn, xl] = R.pick(XL), b0 = R.int(25, 60), b1 = R.step(1.3, 4.7, 0.1), mr = R.step(0.7, 0.95, 0.01), se0 = S.round(b0 * R.step(0.08, 0.2, 0.01), 2), se1 = S.round(b1 * R.step(0.08, 0.2, 0.01), 3);
+    const [xn, yn, xl] = R.pick(XL), b0 = R.int(25, 60), b1 = R.step(1.3, 4.7, 0.1), mr = R.step(0.7, 0.95, 0.01), se0 = S.round(b0 * R.step(0.08, 0.2, 0.01), 2);
+    let se1 = S.round(b1 * R.step(0.08, 0.2, 0.01), 3); while (tx(se1, 3) === tx(mr, 2) || tx(se1, 3) === tx(b1, 1)) se1 = S.round(b1 * R.step(0.08, 0.2, 0.01) + 0.003, 3);
     return { stem: `Excel's regression output for predicting ${yn} (\\(y\\)) from ${xn} (\\(x\\)):` + xlOut(xl, mr, b0, se0, tx(b1, 1), se1) + 'Which is the least-squares regression line?', options: [
       o(`\\(\\hat y = ${b0} + ${tx(b1, 1)}x\\)`, 4, 'Correct: both numbers come from the Coefficients column, the intercept from the Intercept row and the slope from the x row.'),
       o(`\\(\\hat y = ${b0} + ${tx(se1, 3)}x\\)`, 2, 'Right row for the slope, wrong column: that number is its Standard Error. Use the Coefficients column.'),
