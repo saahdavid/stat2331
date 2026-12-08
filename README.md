@@ -9,7 +9,7 @@ Student URL after GitHub Pages is enabled: **https://saahdavid.github.io/stat233
 | Module | Eight practice skills | Animated labs |
 | --- | --- | --- |
 | 1. Data Distributions | Variable types; parameters/statistics; proportions; mean/median; sample SD; quartiles/IQR; fences; shape/resistance | Resistant or not? |
-| 2. Data Relationships | Explanatory/response; row proportions; R; predictions/residuals; line from summaries; R²; interpolation/extrapolation; lurking variables/residual patterns | Least squares by hand and by eye |
+| 2. Data Relationships | Explanatory/response; row proportions; R; predictions/residuals; line from Excel output; R²; interpolation/extrapolation; lurking variables/residual patterns | Least squares by hand and by eye |
 | 3. Producing Data | Study types; sampling designs; bias; experimental designs; good experiment elements; treatment counts; systematic positions; inference scope/ethics | Why we randomize |
 | 4. Probability Basics | Joint/conditional table probabilities; unions/complements; independence; trees/reversing conditions; at least one; without replacement; discrete mean/SD; uniform areas | Law of Large Numbers |
 | 5. Normal & Binomial | Empirical Rule; z scores; normal areas; inverse normal; BINS; exact/cumulative binomial; binomial mean/SD; normal approximation | Building a binomial distribution |

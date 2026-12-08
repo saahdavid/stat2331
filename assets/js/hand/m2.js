@@ -134,28 +134,51 @@
     };
   }
 
-  // ---- slope and intercept from summary statistics ----
-  function lineByHand() {
-    const xbar = R.int(10, 60), sx = R.int(2, 12), ybar = R.int(40, 200), sy = R.int(5, 40);
-    const r = R.pick([-1, 1]) * R.int(40, 95) / 100;
-    const b1 = r * sy / sx, b0 = ybar - b1 * xbar;
-    const wrongSlope = r * sx / sy;
+  // ---- reading the least-squares line from Excel's regression output ----
+  // STAT 2331 reads b0 and b1 from software output (as in the lecture notes); the slope is not computed from s_x and s_y.
+  const OUT = [
+    { x: "hours studied", y: "exam score", xl: "Hours", xu: "hour", yu: "points", b0: [48, 62], b1: [2, 5], d1: 2, xr: [2, 12], xd: 0 },
+    { x: "car weight (pounds)", y: "gas mileage (MPG)", xl: "Weight", xu: "pound", yu: "MPG", b0: [40, 50], b1: [-0.008, -0.004], d1: 4, xr: [2500, 5000], xd: -2 },
+    { x: "daily high temperature (°F)", y: "household electricity use (kWh)", xl: "Temperature", xu: "°F", yu: "kWh", b0: [5, 15], b1: [0.3, 0.6], d1: 3, xr: [60, 100], xd: 0 },
+    { x: "price (dollars)", y: "units sold per week", xl: "Price", xu: "dollar", yu: "units", b0: [300, 450], b1: [-12, -5], d1: 2, xr: [10, 30], xd: 0 },
+    { x: "years of experience", y: "salary (thousand dollars)", xl: "Experience", xu: "year", yu: "thousand dollars", b0: [40, 55], b1: [1.5, 3.5], d1: 3, xr: [1, 20], xd: 0 }
+  ];
+  const real = (a, b) => a + Math.random() * (b - a);
+  const xlTable = (L, o) => `<div class="xl-out no-mathify" role="group" aria-label="Excel regression output"><div class="xl-title">SUMMARY OUTPUT</div><table><caption>Regression Statistics</caption><tbody><tr><th scope="row">Multiple R</th><td>${o.mr.toFixed(4)}</td></tr><tr><th scope="row">R Square</th><td>${o.r2.toFixed(4)}</td></tr><tr><th scope="row">Observations</th><td>${o.nobs}</td></tr></tbody></table><table><thead><tr><th></th><th scope="col">Coefficients</th><th scope="col">Standard Error</th></tr></thead><tbody><tr><th scope="row">Intercept</th><td>${o.b0s}</td><td>${o.se0s}</td></tr><tr><th scope="row">${L.xl}</th><td>${o.b1s}</td><td>${o.se1s}</td></tr></tbody></table></div>`;
+  function readOutput() {
+    const L = R.pick(OUT), dec = Math.max(L.d1, 2);
+    const b0 = +real(L.b0[0], L.b0[1]).toFixed(dec), b1 = +real(L.b1[0], L.b1[1]).toFixed(dec);
+    const mr = R.int(62, 97) / 100 + R.int(0, 99) / 10000, r2 = mr * mr, nobs = R.int(12, 40);
+    const se0 = Math.abs(b0) * real(0.06, 0.2), se1 = Math.abs(b1) * real(0.06, 0.25);
+    const o = { mr, r2, nobs, b0s: b0.toFixed(dec), b1s: b1.toFixed(dec), se0s: se0.toFixed(dec), se1s: se1.toFixed(Math.max(dec, 4)) };
+    const span = L.xr[1] - L.xr[0], x0 = +(L.xr[0] + span * real(0.25, 0.75)).toFixed(0);
+    const x = L.xd < 0 ? Math.round(x0 / 100) * 100 : x0, yhat = b0 + b1 * x, rr = (b1 < 0 ? -1 : 1) * mr;
+    const sgn = b1 < 0 ? "-" : "+", tol = v => 0.5 * 10 ** -dec + Math.abs(v) * 1e-6;
     return {
-      prompt: T`<p>For a sample, \(\bar x = ${xbar}\), \(s_x = ${sx}\), \(\bar y = ${ybar}\), \(s_y = ${sy}\), and \(R = ${n(r, 2)}\).</p><p>Find the least-squares regression line \(\hat y = b_0 + b_1 x\).</p>`,
+      prompt: T`<p>A sample of ${nobs} observations relates ${L.x} (\(x\)) to ${L.y} (\(y\)). Excel's regression output:</p>${xlTable(L, o)}<p>Use the output to answer each part.</p>`,
       parts: [
-        { type: "num", label: T`Slope \(b_1\) (4 decimals)`, answer: b1, tol: 0.0006 + Math.abs(b1) * 0.001, show: S.fmt(b1, 4),
-          mistakes: [{ value: wrongSlope, msg: "You flipped the ratio. The slope is \\(R\\,s_y/s_x\\): the response's spread goes on top." },
-                     { value: r, msg: "That is \\(R\\) itself. Multiply it by \\(s_y/s_x\\)." }] },
-        { type: "num", label: T`Intercept \(b_0\) (2 decimals)`, answer: b0, tol: 0.02 + Math.abs(b0) * 0.001, show: S.fmt(b0, 2),
-          mistakes: [{ value: ybar + b1 * xbar, msg: "Subtract: \\(b_0 = \\bar y - b_1\\bar x\\)." },
-                     { value: xbar - b1 * ybar, msg: "You swapped \\(\\bar x\\) and \\(\\bar y\\). Use \\(b_0 = \\bar y - b_1\\bar x\\)." }] }
+        { type: "num", label: T`Slope \(b_1\)`, answer: b1, tol: tol(b1), show: o.b1s,
+          mistakes: [{ value: +o.se1s, msg: "That number is in the Standard Error column. The slope is in the Coefficients column, on the row named for the x variable." },
+                     { value: b0, msg: "That is the intercept (the Intercept row). The slope is on the row named for the x variable." },
+                     { value: mr, msg: "That is Multiple R, the size of the correlation, not the slope. Read the Coefficients column." }] },
+        { type: "num", label: T`Intercept \(b_0\)`, answer: b0, tol: tol(b0), show: o.b0s,
+          mistakes: [{ value: +o.se0s, msg: "That number is in the Standard Error column. Read the Coefficients column on the Intercept row." },
+                     { value: b1, msg: "That is the slope. The intercept is on the Intercept row." }] },
+        { type: "num", label: T`Predicted ${L.y.replace(/ \(.*\)/, "")} when \(x = ${x}\) (2 decimals)`, answer: yhat, tol: 0.01 + Math.abs(yhat) * 1e-4, show: S.fmt(yhat, 2),
+          mistakes: [{ value: b1 * x, msg: "Add the intercept: \\(\\hat y = b_0 + b_1x\\)." }, { value: b1 + b0 * x, msg: "You swapped slope and intercept. The slope multiplies \\(x\\)." }] },
+        { type: "num", label: T`Correlation \(R\), with its sign (4 decimals)`, answer: rr, tol: 0.00006, show: S.fmt(rr, 4),
+          mistakes: b1 < 0 ? [{ value: mr, msg: "Excel prints Multiple R as a positive number. The slope here is negative, so the correlation is negative: \\(R = -\\)Multiple R." }, { value: r2, msg: "That is R Square. R is Multiple R with the slope's sign." }]
+                           : [{ value: r2, msg: "That is R Square. R is Multiple R with the slope's sign." }, { value: -mr, msg: "The slope is positive, so R is positive." }] }
       ],
       hand: [
-        T`Slope: \(b_1 = R\,\dfrac{s_y}{s_x} = ${n(r, 2)} \times \dfrac{${sy}}{${sx}} = ${S.fmt(b1, 4).replace("−", "-")}\).`,
-        T`Intercept: \(b_0 = \bar y - b_1\bar x = ${ybar} - (${S.fmt(b1, 4).replace("−", "-")})(${xbar}) = ${S.fmt(b0, 4).replace("−", "-")}\).`,
-        T`The line: \(\hat y = ${S.fmt(b0, 2).replace("−", "-")} ${b1 < 0 ? "-" : "+"} ${S.fmt(Math.abs(b1), 4)}x\). The slope has the same sign as \(R\), as it must.`
+        T`Coefficients column: Intercept row \(b_0 = ${o.b0s}\); ${L.xl} row \(b_1 = ${o.b1s}\). The line is \(\hat y = ${o.b0s} ${sgn} ${Math.abs(b1).toFixed(dec)}x\).`,
+        T`Prediction: \(\hat y = ${o.b0s} ${sgn} ${Math.abs(b1).toFixed(dec)}(${x}) = ${S.fmt(yhat, 4).replace("−", "-")}\).`,
+        T`Excel's Multiple R is always positive. The slope is ${b1 < 0 ? "negative" : "positive"}, so \(R = ${S.fmt(rr, 4).replace("−", "-")}\). Check: \(R^2 = ${S.fmt(r2, 4)}\), the R Square entry.`,
+        T`Slope in context: for each additional ${L.xu} of ${L.x.replace(/ \(.*\)/, "")}, the predicted ${L.y.replace(/ \(.*\)/, "")} ${b1 < 0 ? "decreases" : "increases"} by ${Math.abs(b1).toFixed(dec)} ${L.yu}.`
       ],
-      after: "Keep at least four decimals in the slope before computing the intercept. Rounding the slope early can shift the intercept noticeably."
+      ti: `With the raw data in L1 (x) and L2 (y): ${HandUI.keys("[STAT] → CALC → 8:LinReg(a+bx)")} L1, L2. a is the intercept, b the slope, and r has the correct sign (turn on DiagnosticOn if r is missing). For the prediction, type ${HandUI.screen(`${o.b0s}${sgn}${Math.abs(b1).toFixed(dec)}*${x}`)}.`,
+      excel: HandUI.xl(`=${o.b0s}${sgn}${Math.abs(b1).toFixed(dec)}*${x}`, S.fmt(yhat, 4)) + "<p style='margin:.3rem 0 0'>The output itself comes from Data → Data Analysis → Regression.</p>",
+      after: "Read the Coefficients column, never the Standard Error column. Excel's Multiple R has no sign: the slope tells you whether R is positive or negative."
     };
   }
 
@@ -223,7 +246,7 @@
       { id: "m2-twoway", title: "Row proportions in a two-way table", gen: twoWay },
       { id: "m2-corr", title: "Interpreting correlation", gen: corrProps },
       { id: "m2-predict", title: "Predictions and residuals", gen: predict },
-      { id: "m2-line", title: "Regression line from summary statistics", gen: lineByHand },
+      { id: "m2-line", title: "Reading the regression line from Excel output", gen: readOutput },
       { id: "m2-r2", title: "R² and comparing models", gen: rSquared },
       { id: "m2-extrap", title: "Interpolation or extrapolation", gen: extrap },
       { id: "m2-lurking", title: "Lurking variables", gen: lurking }

@@ -23,7 +23,7 @@ root.GLOSSARY=[
 ['Association',2,'categorical','Two variables are associated when knowing the value of one tells us something about the value of the other.'],
 ['Scatterplot',2,'correlation','A graph of two quantitative variables measured on the same individuals. Describe its direction, form, and strength, and look for outliers.'],
 ['Correlation (R)',2,'correlation','A number between −1 and 1 that measures the direction and strength of a linear relationship. It has no units and is not resistant to outliers.'],
-['Least-squares regression line',2,'regression','The line ŷ = b0 + b1x that makes the sum of squared residuals as small as possible, with b1 = R·sy/sx and b0 = ȳ − b1x̄.'],
+['Least-squares regression line',2,'regression','The line ŷ = b0 + b1x that makes the sum of squared residuals as small as possible. Software finds b0 and b1; read them from the Coefficients column of Excel’s regression output or from the TI-84’s LinReg(a+bx).'],
 ['Slope',2,'regression','In ŷ = b0 + b1x, b1 is the predicted change in y for each one-unit increase in x.'],
 ['Residual',2,'fit','Observed minus predicted: e = y − ŷ. A positive residual means the point lies above the line.'],
 ['R²',2,'fit','The proportion of the variation in y explained by the linear relationship with x.'],

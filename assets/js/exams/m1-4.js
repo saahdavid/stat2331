@@ -172,29 +172,34 @@
       o('Yes, because the correlation is strong.', 0, 'A strong r inside the data range says nothing about values far outside it.'),
       o('Yes, as long as the slope is positive.', 0, 'The sign of the slope does not make extrapolation safe.')] };
   });
+  // Excel regression output (STAT 2331 reads b0 and b1 from software output; no slope formula from s_x and s_y)
+  const xlOut = (xl, mr, b0, se0, b1, se1) => `<div class="xl-out no-mathify" role="group" aria-label="Excel regression output"><div class="xl-title">SUMMARY OUTPUT</div><table><caption>Regression Statistics</caption><tbody><tr><th scope="row">Multiple R</th><td>${mr.toFixed(4)}</td></tr><tr><th scope="row">R Square</th><td>${(mr * mr).toFixed(4)}</td></tr></tbody></table><table><thead><tr><th></th><th scope="col">Coefficients</th><th scope="col">Standard Error</th></tr></thead><tbody><tr><th scope="row">Intercept</th><td>${b0}</td><td>${se0}</td></tr><tr><th scope="row">${xl}</th><td>${b1}</td><td>${se1}</td></tr></tbody></table></div>`;
+  const XL = [['hours studied', 'exam score', 'Hours', 'hour', 'points', [48, 62], [2.1, 4.9]], ['years of experience', 'salary (thousand dollars)', 'Experience', 'year', 'thousand dollars', [40, 55], [1.5, 3.5]], ['daily high temperature (°F)', 'cold drinks sold', 'Temperature', 'degree', 'drinks', [20, 60], [1.2, 3.8]]];
+
   B.MC(2, 'm2-b1', () => {
-    const r = R.step(0.5, 0.9, 0.05), sx = R.int(2, 8), sy = R.int(5, 25);
-    return { stem: `For two variables, \\(r = ${tx(r, 2)}\\), \\(s_x = ${sx}\\), and \\(s_y = ${sy}\\). What is the slope of the least-squares line for predicting \\(y\\) from \\(x\\)?`, numeric: true, options: nums([
-      [r * sy / sx, 4, `Correct: \\(b_1 = r\\,s_y/s_x = ${tx(r, 2)}(${sy}/${sx})\\).`],
-      [r * sx / sy, 2, 'Right formula shape, ratio upside down: \\(b_1 = r\\,s_y/s_x\\).'],
-      [sy / sx, 1, 'You left out r.'],
-      [r, 0, 'That is the correlation, not the slope.']], 3) };
+    const [xn, yn, xl] = R.pick(XL), b0 = R.int(25, 60), b1 = R.step(1.3, 4.7, 0.1), mr = R.step(0.7, 0.95, 0.01), se0 = S.round(b0 * R.step(0.08, 0.2, 0.01), 2), se1 = S.round(b1 * R.step(0.08, 0.2, 0.01), 3);
+    return { stem: `Excel's regression output for predicting ${yn} (\\(y\\)) from ${xn} (\\(x\\)):` + xlOut(xl, mr, b0, se0, tx(b1, 1), se1) + 'Which is the least-squares regression line?', options: [
+      o(`\\(\\hat y = ${b0} + ${tx(b1, 1)}x\\)`, 4, 'Correct: both numbers come from the Coefficients column, the intercept from the Intercept row and the slope from the x row.'),
+      o(`\\(\\hat y = ${b0} + ${tx(se1, 3)}x\\)`, 2, 'Right row for the slope, wrong column: that number is its Standard Error. Use the Coefficients column.'),
+      o(`\\(\\hat y = ${tx(b1, 1)} + ${b0}x\\)`, 1, 'Right numbers, wrong places: the slope multiplies \\(x\\) and the intercept stands alone.'),
+      o(`\\(\\hat y = ${b0} + ${tx(mr, 2)}x\\)`, 0, 'Multiple R is the size of the correlation, not the slope.')] };
   });
 
   B.FR(2, 'm2-line', () => {
-    const [xn, yn, xu, yu] = R.pick([['hours studied', 'exam score', 'hours', 'points'], ['daily high temperature', 'cold drinks sold', '°F', 'drinks'], ['years of experience', 'salary', 'years', 'thousand dollars']]);
-    const xb = R.int(8, 20), yb = R.int(60, 90), sx = R.int(2, 6), sy = R.int(6, 15), r = R.step(0.6, 0.9, 0.05), b1 = S.round(r * sy / sx, 4), b0 = S.round(yb - b1 * xb, 4), x0 = xb + R.int(1, 4), yh = b0 + b1 * x0;
+    const [xn, yn, xl, xu, yu, B0, B1] = R.pick(XL);
+    const b0 = R.int(B0[0], B0[1]), b1 = R.step(B1[0], B1[1], 0.01), mr = R.step(0.7, 0.95, 0.0001), se0 = S.round(b0 * R.step(0.08, 0.2, 0.01), 3), se1 = S.round(b1 * R.step(0.08, 0.2, 0.01), 4);
+    const x0 = R.int(4, 15), yh = b0 + b1 * x0;
     return {
-      stem: `For a sample relating ${xn} (\\(x\\)) to ${yn} (\\(y\\)): \\(\\bar x = ${xb}\\), \\(s_x = ${sx}\\), \\(\\bar y = ${yb}\\), \\(s_y = ${sy}\\), \\(r = ${tx(r, 2)}\\).`,
+      stem: `A sample relates ${xn} (\\(x\\)) to ${yn} (\\(y\\)). Excel's regression output:` + xlOut(xl, mr, b0, se0, tx(b1, 2), se1),
       parts: [
-        { type: 'num', label: 'Slope \\(b_1\\)', answer: b1, tol: 0.006, mistakes: [{ value: r * sx / sy, msg: 'The ratio is upside down: use \\(s_y/s_x\\).' }] },
-        { type: 'num', label: 'Intercept \\(b_0\\)', answer: b0, tol: 0.06, mistakes: [{ value: yb + b1 * xb, msg: 'Subtract: \\(b_0 = \\bar y - b_1\\bar x\\).' }] },
-        { type: 'num', label: `Predicted ${yn} when \\(x = ${x0}\\)`, answer: yh, tol: 0.06, mistakes: [{ value: b1 * x0, msg: 'Add the intercept.' }] }],
+        { type: 'num', label: 'Slope \\(b_1\\)', answer: b1, tol: 0.006, mistakes: [{ value: se1, msg: 'That is the Standard Error of the slope. Read the Coefficients column.' }, { value: b0, msg: 'That is the intercept.' }] },
+        { type: 'num', label: 'Intercept \\(b_0\\)', answer: b0, tol: 0.006, mistakes: [{ value: se0, msg: 'That is the Standard Error of the intercept. Read the Coefficients column.' }] },
+        { type: 'num', label: `Predicted ${yn.replace(/ \(.*\)/, '')} when \\(x = ${x0}\\)`, answer: yh, tol: 0.06, mistakes: [{ value: b1 * x0, msg: 'Add the intercept.' }, { value: b1 + b0 * x0, msg: 'The slope multiplies \\(x\\).' }] }],
       written: { prompt: 'Interpret the slope in context.',
-        keys: [`States the change is per one-${xu.replace(/s$/, '')} increase in ${xn}.`, `Says predicted ${yn} increases by about ${n(b1, 2)} ${yu}.`],
-        model: `For each additional ${xu.replace(/s$/, '')} of ${xn}, the predicted ${yn} increases by about ${n(b1, 2)} ${yu}.` },
-      solution: [`\\(b_1 = r\\,\\dfrac{s_y}{s_x} = ${tx(r, 2)}\\cdot\\dfrac{${sy}}{${sx}} = ${tx(b1)}\\).`, `\\(b_0 = \\bar y - b_1\\bar x = ${yb} - ${tx(b1)}(${xb}) = ${tx(b0)}\\).`, `\\(\\hat y = ${tx(b0)} + ${tx(b1)}(${x0}) = ${tx(yh)}\\).`],
-      ti: 'With raw data: STAT ▸ CALC ▸ 8:LinReg(a+bx) L1, L2.', excel: '=SLOPE(y_range, x_range) and =INTERCEPT(y_range, x_range)'
+        keys: [`States the change is per one-${xu} increase in ${xn.replace(/ \(.*\)/, '')}.`, `Says predicted ${yn.replace(/ \(.*\)/, '')} increases by about ${n(b1, 2)} ${yu}.`],
+        model: `For each additional ${xu} of ${xn.replace(/ \(.*\)/, '')}, the predicted ${yn.replace(/ \(.*\)/, '')} increases by about ${n(b1, 2)} ${yu}.` },
+      solution: [`Coefficients column: \\(b_0 = ${b0}\\) (Intercept row), \\(b_1 = ${tx(b1, 2)}\\) (${xl} row).`, `\\(\\hat y = ${b0} + ${tx(b1, 2)}x\\).`, `\\(\\hat y = ${b0} + ${tx(b1, 2)}(${x0}) = ${tx(yh, 2)}\\).`],
+      ti: 'With raw data: STAT ▸ CALC ▸ 8:LinReg(a+bx) L1, L2; a is the intercept, b the slope.', excel: 'Data ▸ Data Analysis ▸ Regression; read the Coefficients column.'
     };
   });
   B.FR(2, 'm2-twoway', () => {

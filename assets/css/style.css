@@ -293,3 +293,14 @@ button.linkish{background:none;border:0;padding:0;font:inherit;color:var(--blue)
 .pw-feature{display:grid;gap:4px;padding:18px 20px;margin:0 0 26px;border:1px solid var(--line);border-left:5px solid var(--navy);border-radius:8px;background:var(--sheet);color:var(--ink);text-decoration:none;box-shadow:var(--shadow);max-width:760px}.pw-feature strong{font-size:21px}.pw-feature span:not(.eyebrow){color:var(--muted)}.pw-feature .pw-feature-go{color:var(--navy);font-weight:700}.pw-feature:hover{border-color:var(--navy)}
 .callout-link{padding:10px 14px;background:var(--blue-light);border-radius:6px}
 .pw-h3{font-size:18px;margin:18px 0 4px}.pw-hand .checks{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:6px}
+/* Excel regression output */
+.xl-out{display:inline-flex;flex-direction:column;gap:10px;margin:12px 0;padding:12px 14px;border:1px solid var(--line);border-radius:6px;background:var(--paper);max-width:100%;overflow-x:auto;font-family:"Segoe UI",Calibri,Arial,sans-serif;font-size:14px}
+.xl-out .xl-title{font-weight:700;letter-spacing:.02em}
+.xl-out table{border-collapse:collapse;min-width:280px}
+.xl-out caption{text-align:left;font-style:italic;padding:0 0 4px;border-bottom:1.5px solid var(--ink);color:var(--ink)}
+.xl-out th,.xl-out td{padding:3px 12px 3px 0;text-align:left;font-weight:400;white-space:nowrap}
+.xl-out td{text-align:right;font-variant-numeric:tabular-nums}
+.xl-out thead th{border-bottom:1.5px solid var(--ink);font-style:italic;text-align:right}
+.xl-out thead th:first-child{text-align:left}
+.xl-out tbody tr:last-child th,.xl-out tbody tr:last-child td{border-bottom:1.5px solid var(--ink)}
+.xl-out .xl-hit{background:var(--yellow);color:#262626;font-weight:700}
